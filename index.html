@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bahaane Bazaar — Har Situation Ka Excuse Yahan Milega</title>
+<meta name="description" content="Office late ho gaye? Call nahi liya? Reply nahi kiya? Bahaane Bazaar se ek dum filmy excuse generate karo, free of cost.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/chat-widget.css">
+</head>
+<body>
+
+<div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <div class="brand">🛍️ Bahaane <span class="brand-pop">Bazaar</span></div>
+    <p class="tagline">— jahan har excuse "limited stock" mein milta hai —</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <h1>Bahana chahiye? <span class="wiggle">Hum hain na! 😎</span></h1>
+    <p class="hero-sub">Office late, call miss, reply pending, gym bunk — category choose karo, button dabao, aur ek <em>tagda</em> excuse paao. 100% jhootha, 0% guilt.</p>
+  </section>
+
+  <section class="categories" id="categories">
+    <h2>Pehle category batao, kis cheez ka bahana chahiye:</h2>
+    <div class="cat-grid" id="catGrid">
+      <button class="cat-btn" data-cat="office">🏢<span>Office Late</span></button>
+      <button class="cat-btn" data-cat="call">📞<span>Call Miss</span></button>
+      <button class="cat-btn" data-cat="reply">💬<span>Reply Pending</span></button>
+      <button class="cat-btn" data-cat="gym">🏋️<span>Gym Bunk</span></button>
+      <button class="cat-btn" data-cat="homework">📚<span>Homework Nahi Hua</span></button>
+      <button class="cat-btn" data-cat="party">🎉<span>Party Skip</span></button>
+    </div>
+  </section>
+
+  <section class="generator" id="generator">
+    <div class="excuse-card" id="excuseCard">
+      <div class="card-top">
+        <span class="card-cat" id="cardCat">Category chuno upar se ☝️</span>
+        <span class="card-stamp" id="cardStamp">UNVERIFIED</span>
+      </div>
+      <p class="excuse-text" id="excuseText">Yahan tumhara filmy excuse aayega... suspense बना rakha hai abhi 🍿</p>
+
+      <div class="meter-row">
+        <span class="meter-label">Credibility Meter</span>
+        <div class="meter-track">
+          <div class="meter-fill" id="meterFill"></div>
+        </div>
+        <span class="meter-value" id="meterValue">--%</span>
+      </div>
+
+      <div class="card-actions">
+        <button class="btn btn-primary" id="generateBtn">🎲 Naya Bahana Do</button>
+        <button class="btn btn-ghost" id="copyBtn">📋 Copy Karo</button>
+      </div>
+      <p class="copy-note" id="copyNote" role="status"></p>
+    </div>
+  </section>
+
+  <section class="hall-of-fame">
+    <h2>Hall of Fame — Sabse Zyaada Istemaal Hone Wale Bahane 🏆</h2>
+    <div class="fame-grid">
+      <div class="fame-card">
+        <span class="fame-rank">#1</span>
+        <p>"Network issue tha, message gaya hi nahi"</p>
+        <span class="fame-tag">Reply Pending classic</span>
+      </div>
+      <div class="fame-card">
+        <span class="fame-rank">#2</span>
+        <p>"Auto wala galat raaste le gaya"</p>
+        <span class="fame-tag">Office Late evergreen</span>
+      </div>
+      <div class="fame-card">
+        <span class="fame-rank">#3</span>
+        <p>"Phone silent pe tha, dikha hi nahi"</p>
+        <span class="fame-tag">Call Miss ka baap</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="disclaimer">
+    <p>⚠️ Disclaimer: Bahaane Bazaar kisi bhi tarah ki shaadi, exam, ya boss ke saamne hone wali bezzati ki responsibility nahi leta. Use at your own risk, results may vary, ghar pe practice na karein. 😂</p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© <span id="year"></span> Bahaane Bazaar — Made with 100% jhoothe pyaar se. Sach bolna mehenga hai, isliye yahan se le jao. 🙏</p>
+  </div>
+</footer>
+
+<!-- ===================== CHAT WIDGET ===================== -->
+<button class="chat-fab" id="chatFab" aria-label="Bahaane Bot se baat karo">
+  🤖
+</button>
+
+<div class="chat-window" id="chatWindow" aria-hidden="true">
+  <div class="chat-header">
+    <span>🤖 Bahaane Bot</span>
+    <span class="chat-sub">kuch bhi pucho, jawab milega</span>
+    <button class="chat-close" id="chatClose" aria-label="Band karo">✕</button>
+  </div>
+  <div class="chat-messages" id="chatMessages">
+    <div class="chat-msg bot">Hey! Main Bahaane Bot hoon 👋 Excuse ke alawa kuch bhi pucho — answer dene ki koshish karunga.</div>
+  </div>
+  <form class="chat-input-row" id="chatForm">
+    <input type="text" id="chatInput" placeholder="Kuch bhi type karo..." autocomplete="off" maxlength="2000">
+    <button type="submit" class="chat-send" aria-label="Bhejo">➤</button>
+  </form>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/chat.js"></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+/* ===================== TOKENS ===================== */
+:root{
+  --bg: #FFF4DA;
+  --paper: #FFFFFF;
+  --ink: #21162B;
+  --hotpink: #FF3D7F;
+  --teal: #1FB6A8;
+  --yellow: #FFC93C;
+  --purple: #7B5CF0;
+  --green: #2FAE5C;
+  --red: #E8412C;
+  --line: #21162B;
+
+  --font-display: 'Baloo 2', sans-serif;
+  --font-body: 'Nunito', sans-serif;
+  --radius: 18px;
+  --max-width: 980px;
+}
+
+*{ box-sizing:border-box; }
+body{
+  margin:0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  position: relative;
+  overflow-x: hidden;
+}
+.wrap{ max-width: var(--max-width); margin:0 auto; padding: 0 24px; }
+h1,h2{ font-family: var(--font-display); margin:0 0 .4em; }
+em{ color: var(--hotpink); font-style: normal; font-weight:800; }
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; }
+}
+
+/* ===================== CONFETTI ===================== */
+.confetti-layer{ position:fixed; inset:0; pointer-events:none; z-index:999; overflow:hidden; }
+.confetti-piece{ position:absolute; top:-20px; width:10px; height:14px; opacity:0.9; animation: fall linear forwards; }
+@keyframes fall{
+  to{ transform: translateY(110vh) rotate(540deg); opacity:0.4; }
+}
+
+/* ===================== HEADER ===================== */
+.site-header{ background: var(--ink); color: var(--bg); padding: 22px 0; border-bottom: 5px solid var(--hotpink); }
+.header-row{ display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px; }
+.brand{ font-family: var(--font-display); font-size:1.6rem; font-weight:800; }
+.brand-pop{ color: var(--yellow); }
+.tagline{ margin:0; font-size:.9rem; color:#C9BEDC; font-style:italic; }
+
+/* ===================== HERO ===================== */
+.hero{ text-align:center; padding: 56px 0 30px; }
+.hero h1{ font-size: clamp(1.9rem, 4.5vw, 2.8rem); }
+.wiggle{ display:inline-block; color: var(--purple); animation: wiggle 2.2s ease-in-out infinite; }
+@keyframes wiggle{ 0%,100%{ transform: rotate(-2deg); } 50%{ transform: rotate(2deg); } }
+.hero-sub{ max-width: 560px; margin: 0 auto; font-size:1.08rem; color:#46395A; }
+
+/* ===================== CATEGORIES ===================== */
+.categories{ padding: 30px 0; text-align:center; }
+.categories h2{ font-size:1.3rem; }
+.cat-grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap:14px; margin-top:20px; }
+.cat-btn{
+  font-family: var(--font-display);
+  font-size: 1rem;
+  background: var(--paper);
+  border: 3px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 10px;
+  cursor:pointer;
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+  box-shadow: 5px 5px 0 var(--line);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.cat-btn span{ font-weight:700; }
+.cat-btn:hover{ transform: translate(-2px,-2px); box-shadow: 7px 7px 0 var(--line); }
+.cat-btn:active{ transform: translate(1px,1px); box-shadow: 3px 3px 0 var(--line); }
+.cat-btn.active{ background: var(--yellow); }
+
+/* ===================== GENERATOR CARD ===================== */
+.generator{ padding: 30px 0 50px; display:flex; justify-content:center; }
+.excuse-card{
+  background: var(--paper);
+  border: 4px solid var(--line);
+  border-radius: 22px;
+  padding: 30px;
+  max-width: 600px;
+  width:100%;
+  box-shadow: 9px 9px 0 var(--purple);
+}
+.card-top{ display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
+.card-cat{ font-family: var(--font-display); font-weight:700; color: var(--purple); font-size:1rem; }
+.card-stamp{ font-family: var(--font-display); font-size:.78rem; letter-spacing:.05em; padding:5px 10px; border:2px solid var(--red); color: var(--red); border-radius:999px; transform: rotate(-4deg); }
+.card-stamp.verified{ color: var(--green); border-color: var(--green); }
+
+.excuse-text{ font-size:1.25rem; font-weight:700; min-height: 70px; color: var(--ink); }
+
+.meter-row{ display:flex; align-items:center; gap:12px; margin: 18px 0 22px; }
+.meter-label{ font-size:.82rem; color:#6B5C84; white-space:nowrap; font-weight:700; }
+.meter-track{ flex:1; height:14px; border-radius:999px; background:#EFE7F7; border:2px solid var(--line); overflow:hidden; }
+.meter-fill{ height:100%; width:0%; background: linear-gradient(90deg, var(--red), var(--yellow), var(--green)); transition: width .6s ease; }
+.meter-value{ font-family: var(--font-display); font-weight:700; font-size:.9rem; min-width:42px; text-align:right; }
+
+.card-actions{ display:flex; gap:12px; flex-wrap:wrap; }
+.btn{ font-family: var(--font-display); font-weight:700; font-size:1rem; padding:13px 22px; border-radius:999px; border:3px solid var(--line); cursor:pointer; transition: transform .12s ease; }
+.btn:hover{ transform: translateY(-2px); }
+.btn-primary{ background: var(--hotpink); color: var(--paper); box-shadow: 4px 4px 0 var(--line); }
+.btn-ghost{ background: var(--paper); color: var(--ink); }
+.copy-note{ margin: 10px 0 0; font-size:.85rem; color: var(--green); font-weight:700; min-height:1.2em; }
+
+/* ===================== HALL OF FAME ===================== */
+.hall-of-fame{ padding: 20px 0 50px; }
+.hall-of-fame h2{ text-align:center; font-size:1.4rem; }
+.fame-grid{ display:grid; grid-template-columns: repeat(3,1fr); gap:16px; margin-top:24px; }
+.fame-card{ background: var(--teal); color: var(--paper); border:3px solid var(--line); border-radius: var(--radius); padding:20px; position:relative; box-shadow: 5px 5px 0 var(--line); }
+.fame-rank{ font-family: var(--font-display); font-size:1.6rem; font-weight:800; display:block; color: var(--yellow); }
+.fame-card p{ font-weight:700; font-size:1.02rem; margin: 8px 0 10px; }
+.fame-tag{ font-size:.78rem; opacity:.85; }
+
+/* ===================== DISCLAIMER ===================== */
+.disclaimer{ padding: 10px 0 60px; }
+.disclaimer p{ background: #FFEFC2; border: 2px dashed var(--line); border-radius: 14px; padding: 16px 20px; font-size:.88rem; color:#5A4A1F; max-width: 720px; margin: 0 auto; text-align:center; }
+
+/* ===================== FOOTER ===================== */
+.site-footer{ background: var(--ink); color:#C9BEDC; padding: 24px 0; text-align:center; font-size:.85rem; }
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 720px){
+  .cat-grid{ grid-template-columns: repeat(2,1fr); }
+  .fame-grid{ grid-template-columns: 1fr; }
+}
+@media (max-width: 460px){
+  .cat-grid{ grid-template-columns: 1fr 1fr; }
+  .card-actions{ flex-direction:column; }
+  .btn{ width:100%; }
+}
